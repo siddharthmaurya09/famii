@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1A33">
+<title>Ek barf wali raat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="gated">
+
+<!-- Sky: dusk se sunrise tak -->
+<div id="scene" aria-hidden="true">
+  <div class="stars"></div>
+  <div class="aurora"><i></i><i></i></div>
+  <div class="sun"></div>
+  <svg class="land far" data-depth="0.03" viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 200V120L60 60l40 45 65-90 70 100 45-55 55 70 65-60V200Z"/></svg>
+  <svg class="land mid" data-depth="0.06" viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 200V150L80 85l55 60 70-75 75 90 50-40 70 45V200Z"/></svg>
+  <svg class="land pines" data-depth="0.1" viewBox="0 0 400 200" preserveAspectRatio="none"><path id="pinePath"/></svg>
+</div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- 1. Frosted glass -->
+<div id="gate">
+  <div class="gate-name">
+    <p data-t="gateKicker"></p>
+    <h1 data-c="fullName"></h1>
+  </div>
+  <canvas id="frost" aria-hidden="true"></canvas>
+  <div class="gate-ui">
+    <p data-t="gateHint"></p>
+    <button id="startBtn" class="btn gold" data-t="start" hidden></button>
+    <button id="skipFrost" class="link" data-t="skip"></button>
+  </div>
+</div>
+
+<div id="hud">
+  <div id="pengCount" aria-live="polite"><span class="mini-peng"></span><b>0</b>/5</div>
+  <button id="muteBtn" aria-label="Music on ya off" aria-pressed="true">♪</button>
+</div>
+
+<main>
+  <!-- 2. Countdown -->
+  <section id="countdown" class="chapter">
+    <h2 data-t="countTitle"></h2>
+    <p data-t="countSub"></p>
+    <div class="clock" role="timer">
+      <div><b id="cd-d">00</b><span data-t="days"></span></div>
+      <div><b id="cd-h">00</b><span data-t="hours"></span></div>
+      <div><b id="cd-m">00</b><span data-t="mins"></span></div>
+      <div><b id="cd-s">00</b><span data-t="secs"></span></div>
+    </div>
+    <p id="countOpen" data-t="countOpen" hidden></p>
+    <button class="peng" data-peng="1" style="--x:8%;--y:86%" aria-label="Chhupa hua penguin"></button>
+  </section>
+
+  <div id="unlocked">
+    <!-- 3. Snowflake name -->
+    <section id="nameCh" class="chapter">
+      <h2 data-t="nameTitle"></h2>
+      <canvas id="nameCanvas" role="img"></canvas>
+      <p class="hint" data-t="nameHint"></p>
+    </section>
+
+    <!-- 4. Snow globe -->
+    <section id="globeCh" class="chapter">
+      <h2 data-t="globeTitle"></h2>
+      <div id="globe" tabindex="0" role="button" aria-label="Snow globe">
+        <img id="globeImg" alt="" loading="lazy">
+        <canvas id="globeSnow"></canvas>
+      </div>
+      <div class="globe-base" aria-hidden="true"></div>
+      <p id="globeCap" class="caption" aria-live="polite"></p>
+      <p class="hint" data-t="globeHint"></p>
+      <button id="swirlBtn" class="btn" data-t="swirl"></button>
+      <button id="shakeBtn" class="link" data-t="shake" hidden></button>
+      <button class="peng" data-peng="2" style="--x:86%;--y:70%" aria-label="Chhupa hua penguin"></button>
+    </section>
+
+    <!-- 5. Footprints -->
+    <section id="walkCh" class="chapter">
+      <h2 data-t="walkTitle"></h2>
+      <ol id="trail"></ol>
+      <button class="peng" data-peng="3" style="--x:5%;--y:55%" aria-label="Chhupa hua penguin"></button>
+    </section>
+
+    <!-- 6. Polaroids -->
+    <section id="polaCh" class="chapter">
+      <h2 data-t="polaTitle"></h2>
+      <p class="hint" data-t="polaHint"></p>
+      <div id="strings"></div>
+    </section>
+
+    <!-- 7. Ice blocks -->
+    <section id="iceCh" class="chapter">
+      <h2 data-t="iceTitle"></h2>
+      <p class="hint" data-t="iceHint"></p>
+      <div id="ice"></div>
+      <button class="peng" data-peng="4" style="--x:84%;--y:94%" aria-label="Chhupa hua penguin"></button>
+    </section>
+
+    <!-- 8. Sky lanterns -->
+    <section id="lanternCh" class="chapter">
+      <h2 data-t="lanternTitle"></h2>
+      <div id="lanternSky"></div>
+      <p id="wishText" aria-live="polite"></p>
+      <button id="lanternBtn" class="btn gold" data-t="lanternBtn"></button>
+    </section>
+
+    <!-- 9. Cake -->
+    <section id="cakeCh" class="chapter">
+      <h2 data-t="cakeTitle"></h2>
+      <p class="hint" id="cakeHint" data-t="cakeHint"></p>
+      <div id="cake">
+        <div id="candles"></div>
+        <div class="tier top"></div>
+        <div class="tier bottom"></div>
+        <div class="plate"></div>
+      </div>
+      <button id="micBtn" class="btn" data-t="mic"></button>
+      <p id="cakeDone" data-t="cakeDone" aria-live="polite" hidden></p>
+    </section>
+
+    <!-- 10. Letter -->
+    <section id="letterCh" class="chapter">
+      <h2 data-t="letterTitle"></h2>
+      <div id="envelope">
+        <div class="env-back"></div>
+        <article id="letter" class="paper" aria-hidden="true"></article>
+        <div class="env-front"></div>
+        <div class="flap"></div>
+        <button id="seal" aria-label="Mohar todo"></button>
+      </div>
+      <p class="hint" data-t="letterHint"></p>
+      <button class="peng" data-peng="5" style="--x:10%;--y:92%" aria-label="Chhupa hua penguin"></button>
+    </section>
+
+    <!-- 11. Finale -->
+    <section id="finaleCh" class="chapter">
+      <canvas id="finale" role="img" aria-label="Taaron se bana naam aur fireworks"></canvas>
+      <div class="finale-text">
+        <h2 data-t="finaleTitle"></h2>
+        <p data-t="finaleSub"></p>
+        <button id="replayBtn" class="btn" data-t="replay"></button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog id="secret">
+  <h2 data-c="secretTitle"></h2>
+  <p data-c="secret"></p>
+  <form method="dialog"><button class="btn gold" data-t="close"></button></form>
+</dialog>
+
+<aside id="editor" hidden></aside>
+<div id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
